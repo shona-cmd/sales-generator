@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>README Sales Generator</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: auto; }
+    input, textarea, button { width: 100%; margin: 8px 0; padding: 8px; }
+  </style>
+</head>
+<body>
+
+<h2>README Sales Page Generator</h2>
+
+<input id="name" placeholder="Project Name" />
+<textarea id="desc" placeholder="Short Description"></textarea>
+<textarea id="features" placeholder="Features (one per line)"></textarea>
+<input id="price" placeholder="Price" />
+<input id="demo" placeholder="Demo Link" />
+<input id="buy" placeholder="Buy Link" />
+
+<button onclick="generate()">Generate README</button>
+
+<pre id="output"></pre>
+
+<script>
+function generate() {
+  fetch("http://localhost:3000/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      projectName: name.value,
+      description: desc.value,
+      features: features.value.split("\n"),
+      price: price.value,
+      demoLink: demo.value,
+      buyLink: buy.value
+    })
+  })
+  .then(res => res.json())
+  .then(data => output.textContent = data.readme);
+}
+</script>
+
+</body>
+</html>
